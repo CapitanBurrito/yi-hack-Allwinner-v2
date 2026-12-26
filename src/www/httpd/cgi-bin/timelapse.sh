@@ -18,6 +18,8 @@ YI_HACK_PREFIX="/tmp/sd/yi-hack"
 
 . $YI_HACK_PREFIX/www/cgi-bin/validate.sh
 
+requireSameSite
+
 if ! $(validateQueryString $QUERY_STRING); then
     printf "Content-type: application/json\r\n\r\n"
     printf "{\n"
@@ -74,6 +76,7 @@ if [ "$ACTION" == "list" ]; then
 
     printf "]}\n"
 elif [ "$ACTION" == "delete" ]; then
+    requirePost
     if [ "$FILE" == "none" ]; then
         printf "Content-type: application/json\r\n\r\n"
         printf "{\n"

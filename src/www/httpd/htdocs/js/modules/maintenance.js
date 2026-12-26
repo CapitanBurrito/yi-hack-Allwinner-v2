@@ -76,7 +76,7 @@ APP.maintenance = (function($) {
         if (confirmation) {
             $('#button-reboot').attr("disabled", true);
             $.ajax({
-                type: "GET",
+                type: "POST",
                 url: 'cgi-bin/reboot.sh',
                 dataType: "json",
                 error: function(response) {
@@ -117,7 +117,7 @@ APP.maintenance = (function($) {
         if (confirmation) {
             $('#button-reset').attr("disabled", true);
             $.ajax({
-                type: "GET",
+                type: "POST",
                 url: 'cgi-bin/reset.sh',
                 dataType: "json",
                 error: function(response) {
@@ -137,7 +137,7 @@ APP.maintenance = (function($) {
         $('#button-upgrade').attr("disabled", true);
         setFwStatus("Firmware download in progress.");
         $.ajax({
-            type: "GET",
+            type: "POST",
             url: 'cgi-bin/fw_upgrade.sh?get=upgrade',
             error: function(response) {
                 console.log('error', response);

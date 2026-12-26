@@ -18,7 +18,7 @@ APP.timelapse = (function($) {
 
     function deleteFile() {
         $.ajax({
-            type: "GET",
+            type: "POST",
             url: 'cgi-bin/timelapse.sh?action=delete&file=' + event.target.id.substring(14),
             dataType: "json",
             success: function(response) {

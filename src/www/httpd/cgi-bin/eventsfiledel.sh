@@ -20,6 +20,8 @@ YI_HACK_PREFIX="/tmp/sd/yi-hack"
 
 . $YI_HACK_PREFIX/www/cgi-bin/validate.sh
 
+requirePost
+
 if ! $(validateQueryString $QUERY_STRING); then
     printf "Content-type: application/json\r\n\r\n"
     printf "{\n"

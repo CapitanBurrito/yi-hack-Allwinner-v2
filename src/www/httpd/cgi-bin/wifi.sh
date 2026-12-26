@@ -8,6 +8,8 @@ YI_HACK_PREFIX="/tmp/sd/yi-hack"
 
 . $YI_HACK_PREFIX/www/cgi-bin/validate.sh
 
+requireSameSite
+
 if ! $(validateQueryString $QUERY_STRING); then
     printf "Content-type: application/json\r\n\r\n"
     printf "{\n"
@@ -38,6 +40,8 @@ if [ $ACTION == "scan" ]; then
         jq -R -s -c '{wifi: (split("\n") | map(select(. != "")) + [""])}'
 
 elif [ $ACTION == "save" ]; then
+
+    requirePost
 
     read -r POST_DATA
     rm -f /tmp/configure_wifi.cfg

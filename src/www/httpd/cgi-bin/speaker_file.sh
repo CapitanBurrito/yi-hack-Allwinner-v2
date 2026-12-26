@@ -10,6 +10,8 @@ FILE_PATH="/tmp/sd/audio/"
 
 . $YI_HACK_PREFIX/www/cgi-bin/validate.sh
 
+requireSameSite
+
 if ! $(validateQueryString $QUERY_STRING); then
     printf "Content-type: application/json\r\n\r\n"
     printf "{\n"

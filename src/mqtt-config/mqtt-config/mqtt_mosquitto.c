@@ -175,17 +175,26 @@ void message_callback(struct mosquitto *mosq, void *obj, const struct mosquitto_
     if (strchr(message->topic, '/') == NULL) {
         return;
     }
+    if (strlen(message->topic) >= MAX_LINE_LENGTH) {
+        if (debug) printf("Message topic exceeds buffer size\n");
+        return;
+    }
     strcpy(topic, &(message->topic)[len + 1]);
     slash = strchr(topic, '/');
     if (slash == NULL) {
+        if (strlen(topic) >= MAX_KEY_LENGTH) {
+            if (debug) printf("Message subtopic exceeds buffer size\n");
+            return;
+        }
         strcpy(file, topic);
         if (strlen(file) == 0) {
             if (debug) printf("Wrong message subtopic\n");
             return;
         }
         if ((message->payload == NULL) || (strlen(message->payload) == 0)) {
-            // Send response with a dump of the configuration
-            sprintf(cmd_line, "%s %s", CONF2MQTT_SCRIPT, file);
+            // Send response with a dump of the configuration.
+            // The topic is not passed to the shell: the script takes no arguments
+            sprintf(cmd_line, "%s", CONF2MQTT_SCRIPT);
             if (debug) printf("Running system command \"%s\"\n", cmd_line);
             system(cmd_line);
         }

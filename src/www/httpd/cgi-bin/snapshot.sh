@@ -58,6 +58,9 @@ elif [ "$WATERMARK" == "no" ] ; then
 fi
 
 if [ "$REDIRECT" == "yes" ] ; then
+    # writing a file on the SD: not from the pages of other sites
+    requireSameSite
+
     if [ "$BASE64" == "no" ] ; then
         imggrabber -m $MODEL $RES $WATERMARK > /tmp/sd/record/$OUTPUT_FILE
     elif [ "$BASE64" == "yes" ] ; then

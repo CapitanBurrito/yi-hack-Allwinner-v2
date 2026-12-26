@@ -6,6 +6,8 @@ START_STOP_SCRIPT=$YI_HACK_PREFIX/script/service.sh
 
 . $YI_HACK_PREFIX/www/cgi-bin/validate.sh
 
+requireSameSite
+
 if ! $(validateQueryString $QUERY_STRING); then
     printf "Content-type: application/json\r\n\r\n"
     printf "{\n"
@@ -35,6 +37,10 @@ do
         PARAM2="$VAL"
     fi
 done
+
+if [ "$ACTION" == "start" ] || [ "$ACTION" == "stop" ] ; then
+    requirePost
+fi
 
 if [ "$ACTION" == "start" ] ; then
     if [ "$NAME" == "rtsp" ]; then

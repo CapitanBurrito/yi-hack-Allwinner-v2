@@ -87,3 +87,38 @@ validateKey()
             return 0;;
     esac
 }
+
+# CSRF protection. Browsers send Origin and/or Referer: they must name this
+# camera. Other clients (curl, home automation) send neither and are accepted.
+sameSite()
+{
+    SRC="${HTTP_ORIGIN:-$HTTP_REFERER}"
+    if [ -z "$SRC" ]; then
+        return 0
+    fi
+    SRC="${SRC#*://}"
+    SRC="${SRC%%/*}"
+    [ -n "$SRC" ] && { [ "$SRC" == "$HTTP_HOST" ] || [ "$SRC" == "$HTTP_X_FORWARDED_HOST" ]; }
+}
+
+denyRequest()
+{
+    # busybox httpd forwards a CGI response that starts with "HTTP" as is
+    printf "HTTP/1.0 403 Forbidden\r\n"
+    printf "Content-type: application/json\r\n\r\n"
+    printf "{\n\"error\":\"true\"\n}"
+    exit
+}
+
+requireSameSite()
+{
+    sameSite || denyRequest
+}
+
+# For the actions that delete or reconfigure: a link or an image of another
+# site can send a GET without Origin and Referer, but not a POST
+requirePost()
+{
+    [ "$REQUEST_METHOD" == "POST" ] || denyRequest
+    requireSameSite
+}

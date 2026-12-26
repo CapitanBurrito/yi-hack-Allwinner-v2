@@ -6,6 +6,8 @@ PTZ_SCRIPT=$YI_HACK_PREFIX/script/ptz_presets.sh
 
 . $YI_HACK_PREFIX/www/cgi-bin/validate.sh
 
+requireSameSite
+
 return_error() {
     printf "Content-type: application/json\r\n\r\n"
     printf "{\n"

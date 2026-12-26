@@ -24,7 +24,7 @@ APP.eventsdir = (function($) {
 
     function deleteDir() {
         $.ajax({
-            type: "GET",
+            type: "POST",
             url: 'cgi-bin/eventsdirdel.sh?dir=' + event.target.id.substring(14),
             dataType: "json",
             success: function(response) {

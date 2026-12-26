@@ -1,5 +1,9 @@
 #!/bin/sh
 
+. /tmp/sd/yi-hack/www/cgi-bin/validate.sh
+
+requirePost
+
 # Reset to the defaults: the .conf files are replaced only if the archive of the
 # defaults can be extracted, otherwise nothing is changed.
 

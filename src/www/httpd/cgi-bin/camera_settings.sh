@@ -7,6 +7,8 @@ HV=${HOMEVER:0:2}
 
 . $YI_HACK_PREFIX/www/cgi-bin/validate.sh
 
+requireSameSite
+
 source $YI_HACK_PREFIX/etc/camera.conf
 
 if ! $(validateQueryString $QUERY_STRING); then

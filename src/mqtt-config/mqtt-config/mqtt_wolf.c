@@ -432,7 +432,11 @@ static int mqtt_message_cb(MqttClient *client, MqttMessage *msg,
     }
 
     memset(topic_name, '\0', MAX_LINE_LENGTH);
-    strncpy(topic_name, msg->topic_name, msg->topic_name_len);
+    if (msg->topic_name_len >= MAX_LINE_LENGTH) {
+        if (debug) printf("Message topic exceeds buffer size\n");
+        return MQTT_CODE_SUCCESS;
+    }
+    memcpy(topic_name, msg->topic_name, msg->topic_name_len);
     if (debug) printf("Received message for topic '%s'\n", topic_name);
 
     /*
@@ -462,14 +466,19 @@ static int mqtt_message_cb(MqttClient *client, MqttMessage *msg,
     strcpy(topic, &(topic_name)[len + 1]);
     slash = strchr(topic, '/');
     if (slash == NULL) {
+        if (strlen(topic) >= MAX_KEY_LENGTH) {
+            if (debug) printf("Message subtopic exceeds buffer size\n");
+            return MQTT_CODE_ERROR_BAD_ARG;
+        }
         strcpy(file, topic);
         if (strlen(file) == 0) {
             if (debug) printf("Wrong message subtopic\n");
             return -1;
         }
         if ((msg->buffer == NULL) || (msg->buffer_len == 0)) {
-            // Send response with a dump of the configuration
-            sprintf(cmd_line, "%s %s", CONF2MQTT_SCRIPT, file);
+            // Send response with a dump of the configuration.
+            // The topic is not passed to the shell: the script takes no arguments
+            sprintf(cmd_line, "%s", CONF2MQTT_SCRIPT);
             if (debug) printf("Running system command \"%s\"\n", cmd_line);
             system(cmd_line);
         }

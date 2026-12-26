@@ -4,9 +4,11 @@ export PATH=/usr/bin:/usr/sbin:/bin:/sbin:/home/base/tools:/home/app/localbin:/h
 export LD_LIBRARY_PATH=/lib:/usr/lib:/home/lib:/home/qigan/lib:/home/app/locallib:/tmp/sd:/tmp/sd/gdb:/tmp/sd/yi-hack/lib
 
 YI_HACK_PREFIX="/tmp/sd/yi-hack"
-FW_REPO="roleoroleo/yi-hack-Allwinner-v2"    # GitHub repository of the releases
+FW_REPO="CapitanBurrito/yi-hack-Allwinner-v2"    # GitHub repository of the releases
 
 . $YI_HACK_PREFIX/www/cgi-bin/validate.sh
+
+requireSameSite
 
 # Return 0 if the release $1 is newer than the installed version $2.
 # Versions are X.Y.Z with an optional suffix (X.Y.Z-<git hash>): a suffix marks
@@ -70,6 +72,8 @@ if [ "$VAL" == "info" ] ; then
     printf "}"
 
 elif [ "$VAL" == "upgrade" ] ; then
+
+    requirePost
 
     FREE_SD=$(df | grep -m1 '/tmp/sd' | grep mmc | awk '{print $4}')
     if [ -z "$FREE_SD" ]; then

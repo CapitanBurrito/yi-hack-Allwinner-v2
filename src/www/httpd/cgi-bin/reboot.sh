@@ -1,5 +1,9 @@
 #!/bin/sh
 
+. /tmp/sd/yi-hack/www/cgi-bin/validate.sh
+
+requirePost
+
 printf "Content-type: application/json\r\n\r\n"
 printf "{\n"
 printf "\"%s\":\"%s\"\\n" "error" "false"

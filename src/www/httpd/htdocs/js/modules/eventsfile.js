@@ -29,7 +29,7 @@ APP.eventsfile = (function($) {
 
     function deleteFile() {
         $.ajax({
-            type: "GET",
+            type: "POST",
             url: 'cgi-bin/eventsfiledel.sh?file=' + event.target.id.substring(14),
             dataType: "json",
             success: function(response) {

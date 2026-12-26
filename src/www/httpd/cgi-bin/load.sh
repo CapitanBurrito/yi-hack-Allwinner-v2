@@ -1,5 +1,9 @@
 #!/bin/sh
 
+. /tmp/sd/yi-hack/www/cgi-bin/validate.sh
+
+requirePost
+
 CONF_FILE="etc/camera.conf"
 YI_HACK_PREFIX="/tmp/sd/yi-hack"
 

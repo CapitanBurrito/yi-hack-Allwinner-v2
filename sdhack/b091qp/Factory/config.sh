@@ -37,6 +37,7 @@ else
     ### Update /backup/init.sh with a more friendly one
     echo "### Updating /backup/init.sh"
     cp /backup/init.sh /tmp/init.sh
+    cp /backup/init.sh /tmp/init.sh.orig
     sed -n '1{$!N;$!N;$!N;$!N};$!N;s@\nif \[ \-f \/home\/app\/lower_half_init.sh \];then\n    source \/home\/app\/lower_half_init.sh\nelse\n    source \/backup\/lower_half_init.sh\nfi@@;P;D' -i /tmp/init.sh
     sed -n '1{$!N;$!N;$!N;$!N};$!N;s@\nif \[ \-f \/home\/app\/lower_half_init.sh \];then\n\tsource \/home\/app\/lower_half_init.sh\nelse\n\tsource \/backup\/lower_half_init.sh\nfi@@;P;D' -i /tmp/init.sh
     sed -e 's/^source \/home\/app\/lower_half_init.sh//g' -i /tmp/init.sh
@@ -66,17 +67,25 @@ else
 
         if [ "$(md5sum </tmp/init.sh)" != "$(md5sum </backup/init.sh)" ]; then
             echo "ERROR: /backup write failed (df: $(df /backup | tail -1))"
-            echo "Hack failed"
+            echo "Hack failed, restoring the original /backup/init.sh"
             rm -f /backup/init.sh
+            cp /tmp/init.sh.orig /backup/init.sh
             sync
 
+            if [ "$(md5sum </tmp/init.sh.orig)" != "$(md5sum </backup/init.sh)" ]; then
+                echo "ERROR: restore failed, copy it from /tmp/sd/init.sh.orig"
+            fi
+            cp /tmp/init.sh.orig /tmp/sd/init.sh.orig
+
             echo "Hack failed" > /tmp/sd/hack_result.txt
+        else
+            echo "Hack completed successfully" > /tmp/sd/hack_result.txt
         fi
+    else
+        echo "Hack completed successfully" > /tmp/sd/hack_result.txt
     fi
 
-    rm /tmp/init.sh
-
-    echo "Hack completed successfully" > /tmp/sd/hack_result.txt
+    rm /tmp/init.sh /tmp/init.sh.orig
 fi
 
 ### Set wireless credentials if configure_wifi.cfg exists
